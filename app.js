@@ -5,6 +5,7 @@ const port = 3000
 
 const app = express();
 
-app.use(personajeRouter)
+app.use(express.json());
+app.use(personajeRouter);
 
-app.listen(port,console.log(`Servidor Corriendo en el puerto: ${port}`))
+app.listen(port,console.log(`Servidor Corriendo en el puerto: ${port}`));
