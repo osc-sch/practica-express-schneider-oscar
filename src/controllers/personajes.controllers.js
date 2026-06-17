@@ -75,3 +75,15 @@ export const ModificarPersonaje = (req,res) =>{
     }
 
 }
+
+export const EliminarUnPersonaje = (req,res) =>{
+    const IdEliminar = Number( req.params.id);
+
+
+    const personajeEliminar = ListaPersonajes.findIndex(personaje => personaje.id === IdEliminar)
+
+    
+    ListaPersonajes.splice(personajeEliminar,1);
+
+    res.send('Se Elimino correctamente')
+}
