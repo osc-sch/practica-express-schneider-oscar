@@ -50,3 +50,28 @@ export const AgregarUnPersonaje = (req,res)=>{
 
    
 }
+
+export const ModificarPersonaje = (req,res) =>{
+    const IdModificar = Number( req.params.id);
+    const {nombre,imagen = ""} = req.body
+
+    const PersonajeModificar = ListaPersonajes.findIndex(personaje => personaje.id === IdModificar)    
+
+    console.log(PersonajeModificar);
+
+    if(nombre === "" || imagen === ""){
+        res.status(404).json({
+            message: "Los datos a modificar no pueden estar vacios"
+        })
+    }else{
+
+        ListaPersonajes[PersonajeModificar] = {
+            ...ListaPersonajes[PersonajeModificar],
+            nombre,
+            imagen,
+        };
+
+        res.json(ListaPersonajes[PersonajeModificar]);
+    }
+
+}
